@@ -68,6 +68,15 @@ function renderDocuments(){
 $('#doc-search').addEventListener('input',renderDocuments);
 $('#doc-filter').addEventListener('change',renderDocuments);
 renderDocuments();
+const knowledgeGroups=[
+ ['Data Engineering','Airflow, Airbyte, CDC, warehouse, data marts, pipelines and streaming.'],
+ ['Backend','API services, Rust, protocols, asynchronous I/O, SQL and transactions.'],
+ ['AI & ML','Homelab, LiteLLM, LangChain, RAG, local inference and evaluation.'],
+ ['Research & ML','Validation, benchmarking, XGBoost, SHAP and model metrics.'],
+ ['DevOps & QA','CI/CD, observability, recovery, Docker, QA and MLOps.'],
+ ['Security','Authorization, web security, privacy and secure logging.']
+];
+$('#knowledge-preview').innerHTML=knowledgeGroups.map(([category,description])=>{const count=window.KNOWLEDGE_TOPICS.filter(t=>t.category===category).length;return '<a class="knowledge-preview-card" href="knowledge.html?category='+encodeURIComponent(category)+'"><span class="project-domain">'+count+' topics</span><h3>'+esc(category)+'</h3><p>'+esc(description)+'</p><span class="text-link">Explore →</span></a>';}).join('');
 const menu=$('.menu-toggle'), nav=$('#navigation');
 menu.addEventListener('click',()=>{const opened=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(opened));menu.textContent=opened?'×':'☰';});
 nav.addEventListener('click',e=>{if(e.target.closest('a')){nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='☰';}});

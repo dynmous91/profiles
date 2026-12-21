@@ -26,6 +26,7 @@ Then open http://127.0.0.1:8080/websites/.
 - `index.html`: portfolio structure, hero, contact and navigation.
 - `styles.css`: responsive layout, accessible focus, motion and print styles.
 - `app.js`: portfolio cards, filters, document search and mobile navigation.
+- `knowledge.html`, `knowledge.js`, `knowledge-data.js` and `knowledge-intuition.js`: searchable knowledge library, category navigation, and 52 concept pages with concrete before/processing/after teaching illustrations, analogies, applied examples, benefits, trade-offs and evidence references.
 - `report.html` and `report.js`: dedicated full-page report routes using `?id=...`, section-aware return links, table of contents, printing and Mermaid diagrams.
 - `reports.js`: generated offline snapshot of the seven Markdown reports, two paper-specific research views, and a catalog of all 18 PDFs/Markdown documents from the four neighboring folders.
 - `build_reports.py`: refresh the catalog and report snapshot after changing source documents.
